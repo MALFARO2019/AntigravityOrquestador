@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>🚀 Antigravity Orquestador</title>
+  <meta name="description" content="Real-time agent orchestration dashboard for managing multiple Gemini CLI conversations">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="/xterm/css/xterm.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">🚀</span>
+        <span class="logo-text">Orquestador</span>
+      </div>
+      <div class="status-bar" id="statusBar">
+        <!-- Status pills rendered by JS -->
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar agentes..." autocomplete="off">
+      </div>
+      <button class="view-toggle" id="viewToggle" title="Cambiar vista">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </button>
+      <div class="connection-dot" id="connectionDot" title="WebSocket status"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main">
+    <!-- Conversation Grid -->
+    <section class="grid-container" id="gridContainer">
+      <div class="grid" id="conversationGrid">
+        <!-- Cards rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Detail Panel (slide-in) -->
+    <aside class="detail-panel" id="detailPanel">
+      <div class="detail-header">
+        <button class="detail-close" id="detailClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <h2 class="detail-title" id="detailTitle">—</h2>
+        <div class="detail-meta" id="detailMeta"></div>
+      </div>
+      <div class="detail-tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="task">Task</button>
+        <button class="tab" data-tab="artifacts">Artifacts</button>
+        <button class="tab" data-tab="terminal">📟 Terminal</button>
+      </div>
+      <div class="detail-content" id="detailContent">
+        <!-- Tab content rendered by JS -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- Terminal Drawer (bottom panel, multi-terminal) -->
+  <div class="terminal-drawer" id="terminalDrawer">
+    <div class="terminal-drawer-header" id="terminalDrawerHeader">
+      <div class="terminal-tabs" id="terminalTabs">
+        <!-- Terminal tabs rendered by JS -->
+      </div>
+      <div class="terminal-drawer-actions">
+        <button class="terminal-action-btn" id="termNewBtn" title="New terminal">+ New</button>
+        <button class="terminal-action-btn" id="termToggleBtn" title="Toggle terminal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+        <button class="terminal-action-btn" id="termCloseBtn" title="Close terminal">✕</button>
+      </div>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <!-- xterm.js terminals rendered here -->
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Scanning agents...</div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/xterm/lib/xterm.js"></script>
+  <script src="/xterm-fit/lib/addon-fit.js"></script>
+  <script src="/xterm-web-links/lib/addon-web-links.js"></script>
+  <script src="app.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>

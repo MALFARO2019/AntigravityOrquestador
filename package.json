@@ -1,0 +1,17 @@
+{
+  "name": "antigravity-orquestador",
+  "version": "1.0.0",
+  "description": "Real-time agent orchestration dashboard for Gemini CLI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.0",
+    "express": "^5.0.0",
+    "glob": "^11.0.0",
+    "node-pty": "^1.1.0",
+    "ws": "^8.18.0"
+  }
+}
