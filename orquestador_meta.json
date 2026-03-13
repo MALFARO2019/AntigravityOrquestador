@@ -1,12 +1,15 @@
 {
   "conversations": {
     "39410b09-9951-4664-ab78-0d6070ce5ab3": {
-      "manualStatus": "trabajando",
       "customName": "Test Rename"
     },
     "726db15e-1ae5-4680-a64c-c270448f1729": {
       "repo": "RostiSignage",
-      "manualStatus": "trabajando"
+      "manualStatus": "trabajando",
+      "customName": "Administrando conversaciones"
+    },
+    "1d2e5d7f-1dfa-4739-8590-c32ec1945f84": {
+      "customName": "Audio/Video Priority System"
     }
   }
 }

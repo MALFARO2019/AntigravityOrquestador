@@ -29,23 +29,24 @@
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input type="text" id="searchInput" placeholder="Buscar agentes..." autocomplete="off">
       </div>
-      <button class="view-toggle" id="viewToggle" title="Cambiar vista">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <!-- View mode toggle: grid vs chat -->
+      <button class="view-toggle" id="viewToggle" title="Vista Grid / Chat">
+        <svg id="viewIconGrid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <svg id="viewIconChat" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <!-- Sort menu -->
+      <button class="view-toggle" id="sortToggle" title="Ordenar por...">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M9 18h6"/></svg>
       </button>
       <div class="connection-dot" id="connectionDot" title="WebSocket status"></div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main id="main">
-    <!-- Conversation Grid -->
+  <!-- ═══ GRID VIEW ═══ -->
+  <main id="mainGrid" class="main-view">
     <section class="grid-container" id="gridContainer">
-      <div class="grid" id="conversationGrid">
-        <!-- Cards rendered by JS -->
-      </div>
+      <div class="grid" id="conversationGrid"></div>
     </section>
-
-    <!-- Detail Panel (slide-in) -->
     <aside class="detail-panel" id="detailPanel">
       <div class="detail-header">
         <button class="detail-close" id="detailClose">
@@ -60,18 +61,52 @@
         <button class="tab" data-tab="artifacts">Artifacts</button>
         <button class="tab" data-tab="terminal">📟 Terminal</button>
       </div>
-      <div class="detail-content" id="detailContent">
-        <!-- Tab content rendered by JS -->
-      </div>
+      <div class="detail-content" id="detailContent"></div>
     </aside>
   </main>
 
-  <!-- Terminal Drawer (bottom panel, multi-terminal) -->
+  <!-- ═══ CHAT VIEW ═══ -->
+  <main id="mainChat" class="main-view" style="display:none">
+    <!-- Left sidebar: conversation list -->
+    <div class="chat-sidebar" id="chatSidebar">
+      <div class="chat-sidebar-header">
+        <span class="sidebar-title">Conversaciones</span>
+        <select id="sortSelect" class="sort-select">
+          <option value="recent">Reciente</option>
+          <option value="status">Estado</option>
+          <option value="name">Nombre</option>
+          <option value="repo">Repositorio</option>
+        </select>
+      </div>
+      <div class="chat-list" id="chatList">
+        <!-- Conversation rows rendered by JS -->
+      </div>
+    </div>
+    <!-- Resize handle -->
+    <div class="chat-resize-handle" id="chatResizeHandle"></div>
+    <!-- Right panel: conversation + terminal -->
+    <div class="chat-main" id="chatMain">
+      <div class="chat-main-empty" id="chatMainEmpty">
+        <div class="empty-icon">📟</div>
+        <div class="empty-text">Selecciona una conversación para ver e interactuar</div>
+        <div class="empty-hint">Ctrl + ` para abrir una terminal rápida</div>
+      </div>
+      <!-- Active conversation view -->
+      <div class="chat-main-active" id="chatMainActive" style="display:none">
+        <div class="chat-main-header" id="chatMainHeader">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="chat-main-body" id="chatMainBody">
+          <!-- Terminal or info content -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Terminal Drawer (bottom panel, multi-terminal, for both views) -->
   <div class="terminal-drawer" id="terminalDrawer">
     <div class="terminal-drawer-header" id="terminalDrawerHeader">
-      <div class="terminal-tabs" id="terminalTabs">
-        <!-- Terminal tabs rendered by JS -->
-      </div>
+      <div class="terminal-tabs" id="terminalTabs"></div>
       <div class="terminal-drawer-actions">
         <button class="terminal-action-btn" id="termNewBtn" title="New terminal">+ New</button>
         <button class="terminal-action-btn" id="termToggleBtn" title="Toggle terminal">
@@ -80,9 +115,15 @@
         <button class="terminal-action-btn" id="termCloseBtn" title="Close terminal">✕</button>
       </div>
     </div>
-    <div class="terminal-body" id="terminalBody">
-      <!-- xterm.js terminals rendered here -->
-    </div>
+    <div class="terminal-body" id="terminalBody"></div>
+  </div>
+
+  <!-- Sort dropdown -->
+  <div class="sort-dropdown" id="sortDropdown" style="display:none">
+    <button class="sort-option active" data-sort="recent">🕐 Más reciente</button>
+    <button class="sort-option" data-sort="status">🔵 Por estado</button>
+    <button class="sort-option" data-sort="name">🔤 Por nombre</button>
+    <button class="sort-option" data-sort="repo">📂 Por repositorio</button>
   </div>
 
   <!-- Loading Overlay -->
